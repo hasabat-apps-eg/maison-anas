@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التحكم — Maison ANAS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/ibmplexsansarabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./assets/app.css?v=1">
+</head>
+<body class="admin-shell">
+
+<!-- شاشة الدخول -->
+<div id="login" class="hidden login-wrap">
+  <div class="panel login-card">
+    <div class="center login-head">
+      <img src="./assets/img/logo.webp" alt="Maison ANAS" width="120" height="100">
+      <h1>لوحة التحكم</h1>
+      <p class="small muted">دخول صاحب البراند بس</p>
+    </div>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">الإيميل</label>
+        <input id="email" type="email" autocomplete="username" dir="ltr" required>
+      </div>
+      <div class="field">
+        <label for="pass">كلمة السر</label>
+        <input id="pass" type="password" autocomplete="current-password" dir="ltr" required>
+      </div>
+      <div id="loginErr" class="notice err hidden"></div>
+      <button class="btn solid wide" id="loginBtn" type="submit">دخول</button>
+      <div class="center"><button class="link-x" id="forgotBtn" type="button">نسيت كلمة السر؟</button></div>
+    </form>
+
+    <form id="forgotForm" class="hidden sub-form" novalidate>
+      <p class="small muted">اكتب إيميل الحساب، وهنبعتلك لينك تغيّر منه كلمة السر.</p>
+      <div class="field">
+        <label for="femail">إيميل الحساب</label>
+        <input id="femail" type="email" dir="ltr" autocomplete="username" required>
+      </div>
+      <div id="forgotMsg" class="notice hidden"></div>
+      <button class="btn solid wide" id="forgotSubmit" type="submit">ابعت اللينك</button>
+      <div class="center"><button class="link-x" id="backToLogin" type="button">رجوع للدخول</button></div>
+    </form>
+
+    <form id="resetForm" class="hidden sub-form" novalidate>
+      <p class="small muted">اختار كلمة سر جديدة لحسابك.</p>
+      <div class="field">
+        <label for="rp1">كلمة السر الجديدة</label>
+        <input id="rp1" type="password" dir="ltr" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="field">
+        <label for="rp2">تأكيد كلمة السر</label>
+        <input id="rp2" type="password" dir="ltr" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div id="resetMsg" class="notice hidden"></div>
+      <button class="btn solid wide" id="resetSubmit" type="submit">حفظ كلمة السر والدخول</button>
+    </form>
+    <p class="small muted center"><a href="./index.html">→ رجوع للمتجر</a></p>
+  </div>
+</div>
+
+<!-- التطبيق -->
+<div id="app" class="hidden">
+  <div class="admin-top">
+    <div class="wrap">
+      <img src="./assets/img/logo.webp" alt="" width="26" height="22">
+      <strong id="topName">لوحة التحكم</strong>
+      <div class="sp">
+        <a class="btn sm ghost-inv" href="./index.html" target="_blank" rel="noopener">المتجر</a>
+        <button class="btn sm ghost-inv" id="logout" type="button">خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap admin-body">
+    <div class="tabs">
+      <button data-tab="orders" class="on" type="button">الطلبات <span id="ordersCount"></span><span id="ordersDot" class="tab-dot hidden"></span></button>
+      <button data-tab="products" type="button">المنتجات</button>
+      <button data-tab="settings" type="button">الإعدادات</button>
+      <button data-tab="account" type="button">الحساب</button>
+    </div>
+
+    <section id="tab-orders">
+      <div class="panel row-wrap">
+        <select id="statusFilter" class="auto">
+          <option value="">كل الطلبات</option>
+          <option value="new">جديد</option>
+          <option value="confirmed">تم التأكيد</option>
+          <option value="shipped">في الشحن</option>
+          <option value="delivered">اتسلّم</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+        <button class="btn sm ghost" id="refreshOrders" type="button">تحديث</button>
+        <span class="small muted" id="ordersMeta"></span>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section id="tab-products" class="hidden">
+      <div class="panel row-wrap">
+        <button class="btn solid" id="newProduct" type="button">+ منتج جديد</button>
+        <span class="small muted" id="productsMeta"></span>
+      </div>
+      <div class="panel" id="productsList"></div>
+    </section>
+
+    <section id="tab-settings" class="hidden">
+      <div class="panel">
+        <h3 class="panel-h">إعدادات المتجر</h3>
+        <p class="small muted">اللي بتغيّره هنا بيظهر في المتجر — اعمل تحديث لصفحة المتجر بعد الحفظ.</p>
+        <form id="setForm" novalidate>
+          <div class="field">
+            <label for="s_name">اسم البراند <span class="hint">— بيظهر في العنوان والفوتر والمشاركة</span></label>
+            <input id="s_name" maxlength="40" placeholder="Maison ANAS">
+          </div>
+          <div class="field">
+            <label for="s_line">السطر التعريفي <span class="hint">— تحت اللوجو</span></label>
+            <input id="s_line" maxlength="60" placeholder="عطور">
+          </div>
+          <div class="field">
+            <label for="s_wa">رقم واتساب المتجر <span class="hint">— زرار الواتساب في الموقع كله</span></label>
+            <input id="s_wa" dir="ltr" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="s_ph">رقم تليفون تاني <span class="hint">— اختياري</span></label>
+            <input id="s_ph" dir="ltr" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="s_ip">رقم إنستاباي <span class="hint">— بيظهر في اختيار التحويل</span></label>
+            <input id="s_ip" dir="ltr" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="s_vc">رقم فودافون كاش</label>
+            <input id="s_vc" dir="ltr" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="s_fb">لينك صفحة فيسبوك <span class="hint">— اختياري</span></label>
+            <input id="s_fb" dir="ltr" maxlength="200" placeholder="https://facebook.com/...">
+          </div>
+          <div class="field">
+            <label for="s_ship">جملة التوصيل</label>
+            <input id="s_ship" maxlength="60" placeholder="التوصيل لكل محافظات مصر">
+          </div>
+          <div class="field">
+            <label>ترتيب الأقسام <span class="hint">— اللي فوق بيظهر الأول</span></label>
+            <div id="catOrder" class="cat-order"></div>
+          </div>
+          <div id="setErr" class="notice err hidden"></div>
+          <div id="setOk" class="notice ok hidden"></div>
+          <button class="btn solid" type="submit" id="setSave">حفظ الإعدادات</button>
+        </form>
+      </div>
+
+      <div class="panel" id="pushPanel">
+        <h3 class="panel-h">إشعارات الأوردرات</h3>
+        <p class="small muted">لما يجيلك أوردر جديد، هيوصلك إشعار على الموبايل حتى لو اللوحة مقفولة.</p>
+        <p class="small" id="pushState">بنشوف حالة الإشعارات…</p>
+        <div class="row-wrap push-btns">
+          <button class="btn solid" id="pushEnable" type="button">شغّل إشعارات الأوردرات</button>
+          <button class="btn ghost" id="pushTest" type="button">ابعت إشعار تجريبي</button>
+          <button class="btn ghost hidden" id="pushOff" type="button">قفل الإشعارات على الجهاز ده</button>
+          <button class="btn ghost hidden" id="pushCheck" type="button">تحقّق تاني</button>
+          <button class="btn solid hidden" id="pushReload" type="button">حدّث الصفحة</button>
+        </div>
+        <div id="pushMsg" class="notice hidden"></div>
+        <div class="push-guide">
+          <h4>لو الإشعارات مقفولة: خطوات السماح من كروم</h4>
+          <ol class="push-steps">
+            <li>افتح اللوحة في <b>كروم</b> على الموبايل.</li>
+            <li>دوس على <b>أيقونة القفل</b> جنب العنوان.</li>
+            <li>اختار <b>«الأذونات»</b> ← <b>«الإشعارات»</b> ← <b>«السماح»</b>.</li>
+            <li>ارجع هنا ودوس <b>«تحقّق تاني»</b>، ولو لسه مقفول دوس <b>«حدّث الصفحة»</b>.</li>
+          </ol>
+        </div>
+        <p class="small muted">
+          <b>على الآيفون:</b> الإشعارات بتشتغل بعد ما تضيف الموقع للشاشة الرئيسية من سفاري،
+          وبعدها افتحه من الأيقونة وادخل اللوحة ودوس «شغّل إشعارات الأوردرات».
+        </p>
+      </div>
+    </section>
+
+    <section id="tab-account" class="hidden">
+      <div class="panel">
+        <h3 class="panel-h">تغيير كلمة السر</h3>
+        <p class="small muted" id="accEmail"></p>
+        <form id="passForm" novalidate>
+          <div class="field">
+            <label for="np1">كلمة السر الجديدة</label>
+            <input id="np1" type="password" autocomplete="new-password" dir="ltr" minlength="6" required>
+          </div>
+          <div class="field">
+            <label for="np2">تأكيد كلمة السر</label>
+            <input id="np2" type="password" autocomplete="new-password" dir="ltr" minlength="6" required>
+          </div>
+          <div id="passErr" class="notice err hidden"></div>
+          <button class="btn solid" type="submit">حفظ</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 class="panel-h">نقل الدخول لإيميل تاني</h3>
+        <p class="small">
+          الحساب ده مربوط بإيميل. عشان تحوّله لإيميل صاحب البراند: غيّر الإيميل من إعدادات
+          حساب الدخول في Supabase (Authentication ← Users)، وبعدها سجّل دخول بالإيميل الجديد من هنا.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="./assets/js/admin.js?v=1"></script>
+</body>
+</html>

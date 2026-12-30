@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إتمام الطلب — Maison ANAS</title>
+<meta name="theme-color" content="#0e0e0e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/ibmplexsansarabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./assets/app.css?v=1">
+</head>
+<body>
+<div id="head"></div>
+
+<main class="wrap checkout-main">
+  <h1 class="page-h">إتمام الطلب</h1>
+  <div id="empty" class="notice hidden">السلة فاضية. <a href="./index.html#products">اختار عطر</a> الأول.</div>
+
+  <div id="checkout" class="hidden">
+    <div class="checkout-grid">
+      <form id="form" class="panel" novalidate>
+        <h3 class="panel-h">بيانات التوصيل</h3>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل <span class="hint">— عشان نكلمك على الأوردر</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="address">العنوان</label>
+          <textarea id="address" name="address" placeholder="المحافظة، المدينة، الشارع، رقم العمارة، الدور، وأي علامة تسهّل الوصول" maxlength="400" required></textarea>
+        </div>
+        <div class="field">
+          <label for="note">ملاحظة <span class="hint">— اختياري</span></label>
+          <textarea id="note" name="note" placeholder="مثلاً: كلمني قبل ما توصل" maxlength="500"></textarea>
+        </div>
+
+        <h3 class="panel-h">طريقة الدفع</h3>
+        <div class="pay-options" id="pay">
+          <label class="pay-opt on">
+            <input type="radio" name="pay" value="cod" checked>
+            <span>
+              <span class="t">الدفع عند الاستلام</span>
+              <span class="d">تدفع كاش للمندوب لما الأوردر يوصلك.</span>
+            </span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="transfer">
+            <span>
+              <span class="t">تحويل إنستاباي / فودافون كاش</span>
+              <span class="d" id="transferInfo">حوّل المبلغ، وبعدها ابعت صورة التحويل مع رقم الأوردر.</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="formErr" class="notice err hidden"></div>
+        <button class="btn solid wide" id="submit" type="submit">تأكيد الطلب</button>
+        <p class="small muted center">مش محتاج حساب. بياناتك بتوصل للمتجر بس.</p>
+      </form>
+
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="panel center done-panel">
+      <div class="tick">✓</div>
+      <h2 class="done-h">وصلنا طلبك</h2>
+      <p class="muted">رقم الأوردر بتاعك</p>
+      <div class="order-code" id="orderCode">—</div>
+      <p class="muted">هنتواصل معاك على الرقم اللي كتبته لتأكيد الأوردر قبل الشحن.</p>
+      <div id="payNote" class="notice"></div>
+      <a class="btn wa wide hidden" id="waSend" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>
+      <a class="btn ghost wide" href="./index.html">رجوع للمتجر</a>
+    </div>
+  </div>
+</main>
+
+<div id="foot"></div>
+<script type="module" src="./assets/js/checkout.js?v=1"></script>
+</body>
+</html>
