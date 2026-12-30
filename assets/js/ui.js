@@ -96,6 +96,7 @@ export function footerHTML() {
   if (wa) touch.push(`<a href="${wa}" target="_blank" rel="noopener">واتساب <span class="num">${esc(BRAND.whatsappLocal)}</span></a>`);
   if (BRAND.phone) touch.push(`<a href="${telLink(BRAND.phone)}">تليفون <span class="num">${esc(BRAND.phoneLocal)}</span></a>`);
   if (BRAND.facebook) touch.push(`<a href="${esc(BRAND.facebook)}" target="_blank" rel="noopener">فيسبوك</a>`);
+  if (BRAND.social2) touch.push(`<a href="${esc(BRAND.social2)}" target="_blank" rel="noopener">${esc(BRAND.social2Label || 'لينك تاني')}</a>`);
   return `
   <footer class="site-footer" id="contact">
     <div class="wrap">

@@ -41,6 +41,10 @@ function paintContacts() {
     cards.push(`<a class="contact-card" href="${esc(BRAND.facebook)}" target="_blank" rel="noopener">
       <b>فيسبوك</b><span>صفحة البراند</span></a>`);
   }
+  if (BRAND.social2) {
+    cards.push(`<a class="contact-card" href="${esc(BRAND.social2)}" target="_blank" rel="noopener">
+      <b>${esc(BRAND.social2Label || 'لينك تاني')}</b><span>صفحة البراند</span></a>`);
+  }
   box.innerHTML = cards.join('') || '<p class="muted small">أرقام التواصل بتتظبط من لوحة التحكم.</p>';
 }
 
@@ -130,24 +134,9 @@ if (catsEl) {
 const fromUrl = new URLSearchParams(location.search).get('cat');
 if (fromUrl) current = fromUrl;
 
-// لو فيه نماذج معروضة، بنقولها بصراحة فوق الشبكة
-function paintSampleNote() {
-  const box = document.getElementById('sampleNote');
-  if (!box) return;
-  const hasSample = all.some((p) => /تجريبي|نموذج/.test(p.name || ''));
-  if (!hasSample) {
-    box.classList.add('hidden');
-    box.innerHTML = '';
-    return;
-  }
-  box.innerHTML = 'المنتجات المكتوب عليها «منتج تجريبي» دي نماذج لعرض شكل الصفحة بس — مش منتجات حقيقية ومفيش أسعار حقيقية. صاحب البراند بيمسحها ويحط منتجاته.';
-  box.classList.remove('hidden');
-}
-
 async function load() {
   try {
     all = await db.get(productQuery('&is_hidden=eq.false&order=sort_order.asc,created_at.desc'));
-    paintSampleNote();
     if (!all.length) {
       grid.innerHTML = '<div class="notice">مفيش منتجات معروضة دلوقتي.</div>';
       document.getElementById('count').textContent = '';

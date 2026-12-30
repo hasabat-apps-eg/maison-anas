@@ -85,6 +85,8 @@ const SETTING_FIELDS = [
   ['instapay', 's_ip'],
   ['vodafone_cash', 's_vc'],
   ['facebook_url', 's_fb'],
+  ['social2_url', 's_s2u'],
+  ['social2_label', 's_s2l'],
   ['shipping_note', 's_ship'],
 ];
 
@@ -167,6 +169,8 @@ $('setForm').addEventListener('submit', async (e) => {
       { key: 'instapay', value: digits(val('s_ip')) },
       { key: 'vodafone_cash', value: digits(val('s_vc')) },
       { key: 'facebook_url', value: val('s_fb') },
+      { key: 'social2_url', value: val('s_s2u') },
+      { key: 'social2_label', value: val('s_s2l') },
       { key: 'shipping_note', value: val('s_ship') },
       { key: 'category_order', value: catOrder.join(',') },
     ]);
@@ -675,6 +679,8 @@ function openEditor(p) {
   };
   const isNew = !p;
   const sizes = sizesOf(p || {});
+  // منتج جديد بيبدأ بمقاسين جاهزين (٥٠ و١٠٠ مل) وصاحب المتجر يغيّرهم أو يشيلهم أو يضيف غيرهم
+  const sizeInit = sizes.length ? sizes : (isNew ? [{ label: '٥٠ مل', price: '' }, { label: '١٠٠ مل', price: '' }] : []);
   const modal = document.createElement('div');
   modal.className = 'modal';
   modal.innerHTML = `
@@ -726,11 +732,11 @@ function openEditor(p) {
       </div>
 
       <div class="field">
-        <label>المقاسات <span class="hint">— كل مقاس بسعره (٥ مل للتجربة، ٥٠، ١٠٠…)</span></label>
-        <div class="preset-row" id="presets">
+        <label>المقاسات <span class="hint">— اللي تضيفه هنا هو اللي يظهر للعميل، بأي مقاس وبأي سعر</span></label>
+        <div class="preset-row" id="presets" aria-label="إضافة سريعة">
           ${SIZE_PRESETS.map((s) => `<button type="button" class="sel-chip" data-preset="${esc(s)}">+ ${esc(s)}</button>`).join('')}
         </div>
-        <div id="sizeRows">${(sizes.length ? sizes : []).map((s) => sizeRowHTML(s)).join('')}</div>
+        <div id="sizeRows">${sizeInit.map((s) => sizeRowHTML(s)).join('')}</div>
         <button type="button" class="btn sm ghost" id="addSize">+ مقاس</button>
       </div>
 

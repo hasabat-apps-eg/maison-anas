@@ -26,6 +26,8 @@ export const BRAND = {
   vodafone: '',
   shippingNote: 'التوصيل لكل محافظات مصر',
   facebook: '',
+  social2: '',
+  social2Label: '',
 };
 
 export function applySettings(map) {
@@ -46,6 +48,8 @@ export function applySettings(map) {
   if (digits(map.vodafone_cash)) BRAND.vodafone = digits(map.vodafone_cash);
   if (set(map.shipping_note)) BRAND.shippingNote = set(map.shipping_note);
   if (set(map.facebook_url)) BRAND.facebook = set(map.facebook_url);
+  if (set(map.social2_url)) BRAND.social2 = set(map.social2_url);
+  if (set(map.social2_label)) BRAND.social2Label = set(map.social2_label);
   if (set(map.category_order)) applyCategoryOrder(map.category_order);
 }
 
@@ -86,4 +90,4 @@ export const PAYMENT = {
 };
 
 // مقاسات جاهزة بتظهر كأزرار سريعة في محرر المنتج
-export const SIZE_PRESETS = ['٥ مل', '٥٠ مل', '١٠٠ مل'];
+export const SIZE_PRESETS = ['٥ مل', '٥٠ مل', '١٠٠ مل', '٢٠٠ مل'];
