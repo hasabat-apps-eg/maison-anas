@@ -459,3 +459,27 @@ select.status-sel { padding: 8px 10px; font-size: 13px; min-height: 40px; }
   display: grid; place-items: center; font-size: 12px; color: transparent; flex: 0 0 auto;
 }
 .pay-opt.on .pay-check { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- أسئلة شائعة + مشاركة + كوبون ---------- */
+.faq { margin-top: 22px; border-top: 1px solid var(--line); }
+.faq-h { font-size: 17px; margin: 18px 0 6px; }
+.faq-item { border-bottom: 1px solid var(--line-2); }
+.faq-item summary {
+  cursor: pointer; padding: 14px 0; font-size: 14.5px; font-weight: 500; color: var(--ink);
+  list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 18px; color: var(--grey); line-height: 1; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: 0 0 14px; font-size: 13.5px; color: var(--grey); line-height: 1.85; }
+.share-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; }
+.share-row .btn { flex: 1; min-width: 140px; }
+.coupon-field { margin-top: 14px; }
+.coupon-field .row-inline { gap: 8px; }
+.coupon-field .btn { min-height: 48px; }
+.total-row.sub { border-top: 0; padding-top: 4px; font-weight: 400; font-size: 13px; color: var(--grey); }
+.coupon-box { border: 1px solid var(--line); background: var(--wash); padding: 14px; margin-bottom: 16px; }
+.coupon-h { font-family: var(--font); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--grey); margin: 0 0 10px; font-weight: 500; }
+.coupon-box .switch { margin-bottom: 6px; }
+.err-text { color: #000; font-weight: 500; }
+.ok-text { color: #000; font-weight: 500; }

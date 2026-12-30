@@ -43,6 +43,18 @@ async function load() {
   }
 }
 
+// بيركّب أو بيعدّل ميتا تاج (title/description/og) عشان اللينك لما يتشارك يبان فيه المنتج
+function setMeta(sel, attr, value) {
+  let el = document.querySelector(sel);
+  if (!el) {
+    el = document.createElement('meta');
+    const m = sel.match(/\[([a-z]+)="([^"]+)"\]/i);
+    if (m) el.setAttribute(m[1], m[2]);
+    document.head.appendChild(el);
+  }
+  el.setAttribute(attr, value);
+}
+
 function notesHTML(p) {
   const rows = [
     ['مقدمة', p.notes_top],
@@ -69,11 +81,27 @@ function notesHTML(p) {
 function render(p) {
   const imgs = imagesOf(p);
   const sizes = sizesOf(p);
-  document.title = `${p.name} — ${BRAND.name}`;
-  const meta = document.querySelector('meta[property="og:title"]');
-  if (meta) meta.setAttribute('content', p.name);
-  const ogImg = document.querySelector('meta[property="og:image"]');
-  if (ogImg && imgs.length) ogImg.setAttribute('content', imgs[0].url);
+  // SEO ومشاركة: العنوان والوصف والصورة كلهم من المنتج نفسه
+  const from = Math.min(...sizes.map((s) => Number(s.price)).concat(p.price == null ? [] : [Number(p.price)]));
+  const priceBit = Number.isFinite(from) ? `${sizes.length > 1 ? 'من ' : ''}${money(from)} ج.م` : '';
+  const shareTitle = `${p.name}${priceBit ? ' — ' + priceBit : ''} | ${BRAND.name}`;
+  const desc = [p.tagline, priceBit].filter(Boolean).join(' · ').slice(0, 160)
+    || (p.description || '').replace(/\s+/g, ' ').trim().slice(0, 160) || shareTitle;
+  document.title = shareTitle;
+  setMeta('meta[property="og:title"]', 'content', shareTitle);
+  setMeta('meta[name="description"]', 'content', desc);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[property="og:url"]', 'content', location.href);
+  setMeta('meta[property="og:site_name"]', 'content', BRAND.name);
+  setMeta('meta[property="og:type"]', 'content', 'product');
+  setMeta('meta[name="twitter:title"]', 'content', shareTitle);
+  setMeta('meta[name="twitter:description"]', 'content', desc);
+  if (imgs.length) {
+    // لازم لينك مطلق عشان الصورة تبان لما اللينك يتشارك بره الموقع
+    const abs = new URL(imgs[0].url, location.href).href;
+    setMeta('meta[property="og:image"]', 'content', abs);
+    setMeta('meta[name="twitter:image"]', 'content', abs);
+  }
 
   // السعر المعروض بيمشي مع المقاس المختار
   const current = () => {
@@ -123,9 +151,14 @@ function render(p) {
 
       <ul class="specs">
         <li><b>الدفع</b><span>كاش عند الاستلام أو تحويل إنستاباي / فودافون كاش</span></li>
-        <li><b>التوصيل</b><span>${esc(BRAND.shippingNote)}</span></li>
+        <li><b>التوصيل</b><span>${esc(BRAND.shippingNote)}${BRAND.deliveryTime ? ' — ' + esc(BRAND.deliveryTime) : ''}</span></li>
         ${BRAND.whatsapp ? `<li><b>استفسار</b><a href="${waLink(BRAND.whatsapp, 'أهلاً، عايز أسأل عن ' + p.name)}" target="_blank" rel="noopener">واتساب ${esc(BRAND.whatsappLocal)}</a></li>` : ''}
       </ul>
+
+      <div class="share-row">
+        <a class="btn ghost sm" id="shareWa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareTitle + ' ' + location.href)}">شارك على واتساب</a>
+        <button class="btn ghost sm" id="shareCopy" type="button">انسخ اللينك</button>
+      </div>
 
       ${p.description ? `<h3 class="sub-h">الوصف</h3><div class="prose">${esc(p.description)}</div>` : ''}
       ${notesHTML(p)}
@@ -142,6 +175,15 @@ function render(p) {
       paintPrice();
     });
   }
+
+  document.getElementById('shareCopy')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast('اتنسخ اللينك');
+    } catch {
+      toast(location.href);
+    }
+  });
 
   const thumbs = document.getElementById('thumbs');
   if (thumbs) {

@@ -28,6 +28,20 @@ export const BRAND = {
   facebook: '',
   social2: '',
   social2Label: '',
+  deliveryTime: '',
+  aboutText: '',
+  couponCode: '',
+  couponPercent: 0,
+  couponEnabled: false,
+};
+
+// نصوص الأسئلة الشائعة — بتتعدل من اللوحة، واللي فاضي منها مش بيظهر للزائر
+export const FAQ = {
+  shipping: '',
+  time: '',
+  returns: '',
+  longevity: 'الثبات مكتوب في صفحة كل عطر في خانة «الثبات»، وبيختلف حسب نوع العطر وطريقة الاستخدام.',
+  size: 'كل عطر فيه مقاساته وأسعاره. مقاس ٥ مل للتجربة قبل ما تشتري الحجم الكبير.',
 };
 
 export function applySettings(map) {
@@ -50,6 +64,16 @@ export function applySettings(map) {
   if (set(map.facebook_url)) BRAND.facebook = set(map.facebook_url);
   if (set(map.social2_url)) BRAND.social2 = set(map.social2_url);
   if (set(map.social2_label)) BRAND.social2Label = set(map.social2_label);
+  if (set(map.delivery_time)) BRAND.deliveryTime = set(map.delivery_time);
+  if (set(map.about_text)) BRAND.aboutText = set(map.about_text);
+  if (set(map.coupon_code)) BRAND.couponCode = set(map.coupon_code);
+  if (set(map.coupon_percent)) BRAND.couponPercent = Number(set(map.coupon_percent)) || 0;
+  BRAND.couponEnabled = String(map.coupon_enabled || '') === '1';
+  if (set(map.faq_shipping)) FAQ.shipping = set(map.faq_shipping);
+  if (set(map.faq_time)) FAQ.time = set(map.faq_time);
+  if (set(map.faq_returns)) FAQ.returns = set(map.faq_returns);
+  if (set(map.faq_longevity)) FAQ.longevity = set(map.faq_longevity);
+  if (set(map.faq_size)) FAQ.size = set(map.faq_size);
   if (set(map.category_order)) applyCategoryOrder(map.category_order);
 }
 

@@ -157,6 +157,52 @@
             <input id="s_ship" maxlength="60" placeholder="التوصيل لكل محافظات مصر">
           </div>
           <div class="field">
+            <label for="s_dtime">مدة التوصيل المتوقعة <span class="hint">— بتظهر في صفحة المنتج والـ checkout</span></label>
+            <input id="s_dtime" maxlength="60" placeholder="مثلاً: ٢–٤ أيام عمل">
+          </div>
+          <div class="field">
+            <label for="s_about">نبذة عن البراند <span class="hint">— بتظهر في قسم «البراند»</span></label>
+            <textarea id="s_about" maxlength="400" placeholder="سطرين عن البراند وطريقة الطلب"></textarea>
+          </div>
+          <div class="field">
+            <label for="s_faqship">سؤال: الشحن <span class="hint">— سيبها فاضية ومش هتظهر</span></label>
+            <input id="s_faqship" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="s_faqtime">سؤال: مدة التوصيل <span class="hint">— سيبها فاضية ومش هتظهر</span></label>
+            <input id="s_faqtime" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="s_faqret">سؤال: الاستبدال <span class="hint">— سيبها فاضية ومش هتظهر</span></label>
+            <input id="s_faqret" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="s_faqlong">سؤال: إزاي تعرف الثبات</label>
+            <input id="s_faqlong" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="s_faqsize">سؤال: إزاي تختار مقاسك</label>
+            <input id="s_faqsize" maxlength="200">
+          </div>
+          <div class="coupon-box">
+            <h4 class="coupon-h">كود خصم أول طلب</h4>
+            <div class="switch">
+              <input type="checkbox" id="s_cen">
+              <label for="s_cen">شغّل كود الخصم في صفحة الطلب</label>
+            </div>
+            <p class="small" id="couponState">مقفول — خانة الكود مش بتظهر للعميل والكود مرفوض.</p>
+            <div class="row-2">
+              <div class="field">
+                <label for="s_ccode">الكود</label>
+                <input id="s_ccode" dir="ltr" maxlength="24" placeholder="WELCOME10">
+              </div>
+              <div class="field">
+                <label for="s_cpct">نسبة الخصم %</label>
+                <input id="s_cpct" type="number" min="1" max="90" step="1" inputmode="numeric" placeholder="10">
+              </div>
+            </div>
+          </div>
+          <div class="field">
             <label>ترتيب الأقسام <span class="hint">— اللي فوق بيظهر الأول</span></label>
             <div id="catOrder" class="cat-order"></div>
           </div>

@@ -1,5 +1,5 @@
 import { db, loadSettings } from './api.js?v=1';
-import { BRAND, CATEGORIES, catLabel } from './config.js?v=1';
+import { BRAND, CATEGORIES, catLabel, FAQ } from './config.js?v=1';
 import {
   paintChrome, esc, money, firstImage, priceLabel, oldPriceLabel, productQuery,
   waLink, telLink, toast,
@@ -20,6 +20,9 @@ function paintTexts() {
   if (bl) bl.textContent = BRAND.line;
   const ab = document.getElementById('aboutLine');
   if (ab) ab.textContent = `${BRAND.name} — ${BRAND.line}.`;
+  const at = document.getElementById('aboutText');
+  if (at && BRAND.aboutText) at.textContent = BRAND.aboutText;
+  paintFaq();
   const sb = document.getElementById('shipBadge');
   if (sb) sb.textContent = BRAND.shippingNote;
   if (BRAND.name) document.title = `${BRAND.name} — ${BRAND.line}`;
@@ -46,6 +49,23 @@ function paintContacts() {
       <b>${esc(BRAND.social2Label || 'لينك تاني')}</b><span>صفحة البراند</span></a>`);
   }
   box.innerHTML = cards.join('') || '<p class="muted small">أرقام التواصل بتتظبط من لوحة التحكم.</p>';
+}
+
+// الأسئلة الشائعة: اللي ليه إجابة بس هو اللي بيظهر
+function paintFaq() {
+  const box = document.getElementById('faq');
+  if (!box) return;
+  const items = [
+    ['الشحن', FAQ.shipping],
+    ['مدة التوصيل', FAQ.time],
+    ['الاستبدال', FAQ.returns],
+    ['إزاي تعرف الثبات', FAQ.longevity],
+    ['إزاي تختار مقاسك', FAQ.size],
+  ].filter(([, a]) => String(a || '').trim());
+  if (!items.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<h3 class="faq-h">أسئلة شائعة</h3>` + items
+    .map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
+    .join('');
 }
 
 loadSettings().then(() => {

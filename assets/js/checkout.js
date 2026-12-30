@@ -11,6 +11,11 @@ loadSettings().then(() => {
   paintTransferInfo();
   const sn = document.getElementById('shipNote');
   if (sn) sn.textContent = BRAND.shippingNote;
+  const dt = document.getElementById('deliveryTimeNote');
+  if (dt && BRAND.deliveryTime) { dt.textContent = `مدة التوصيل: ${BRAND.deliveryTime}`; dt.classList.remove('hidden'); }
+  // خانة الكود بتظهر بس لو صاحب المتجر مفعّل كوبون
+  const cf = document.querySelector('.coupon-field');
+  if (cf) cf.classList.toggle('hidden', !(BRAND.couponEnabled && BRAND.couponCode && BRAND.couponPercent > 0));
 });
 
 const summary = document.getElementById('summary');
@@ -79,9 +84,35 @@ async function loadCart() {
 }
 
 const payable = () => items.filter((i) => i.price != null);
-function total() {
+function subtotal() {
   return payable().reduce((a, i) => a + i.price * i.qty, 0);
 }
+// كود الخصم: بيتحقق هنا للعرض بس، والسيرفر بيراجع تاني وقت تسجيل الطلب
+let coupon = { code: '', percent: 0 };
+const discountValue = () => (coupon.percent > 0 ? Math.round(subtotal() * coupon.percent) / 100 : 0);
+const total = () => Math.max(0, subtotal() - discountValue());
+
+document.getElementById('applyCoupon')?.addEventListener('click', () => {
+  const msg = document.getElementById('couponMsg');
+  const input = document.getElementById('coupon');
+  const code = String(input.value || '').trim();
+  msg.classList.remove('hidden');
+  if (!code) {
+    coupon = { code: '', percent: 0 };
+    msg.textContent = 'اكتب الكود الأول.';
+    renderSummary();
+    return;
+  }
+  if (BRAND.couponEnabled && BRAND.couponCode && code.toLowerCase() === String(BRAND.couponCode).toLowerCase()) {
+    coupon = { code: code.toLowerCase(), percent: Number(BRAND.couponPercent) || 0 };
+    msg.textContent = `اتطبّق خصم ${coupon.percent}%`;
+    renderSummary();
+  } else {
+    coupon = { code: '', percent: 0 };
+    msg.textContent = 'الكود مش صح.';
+    renderSummary();
+  }
+});
 
 function renderSummary() {
   const soldOut = items.some((i) => i.soldOut);
@@ -105,6 +136,8 @@ function renderSummary() {
       </div>`
       )
       .join('')}
+    ${discountValue() > 0 ? `<div class="total-row sub"><span>الإجمالي قبل الخصم</span><span>${money(subtotal())} ج.م</span></div>
+    <div class="total-row sub"><span>خصم (${coupon.percent}%)</span><span>− ${money(discountValue())} ج.م</span></div>` : ''}
     <div class="total-row"><span>الإجمالي</span><span class="price">${money(total())}<span class="cur">ج.م</span></span></div>
     ${soldOut ? '<div class="notice err">في منتج في السلة خلص من المخزن — شيله عشان تقدر تكمّل.</div>' : ''}
     ${noPrice ? '<div class="notice err">في منتج سعره مش محدد — شيله وكلّم المتجر عليه.</div>' : ''}
@@ -167,6 +200,7 @@ form.addEventListener('submit', async (e) => {
       p_note: note,
       p_payment: pay,
       p_items: items.map((i) => ({ id: i.id, qty: i.qty, size_id: i.sizeId || '' })),
+      p_coupon: coupon.code || null,
     });
     const code = res && res.code ? res.code : '';
     const sum = res && res.total != null ? Number(res.total) : total();

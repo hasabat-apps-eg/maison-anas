@@ -88,6 +88,15 @@ const SETTING_FIELDS = [
   ['social2_url', 's_s2u'],
   ['social2_label', 's_s2l'],
   ['shipping_note', 's_ship'],
+  ['delivery_time', 's_dtime'],
+  ['about_text', 's_about'],
+  ['faq_shipping', 's_faqship'],
+  ['faq_time', 's_faqtime'],
+  ['faq_returns', 's_faqret'],
+  ['faq_longevity', 's_faqlong'],
+  ['faq_size', 's_faqsize'],
+  ['coupon_code', 's_ccode'],
+  ['coupon_percent', 's_cpct'],
 ];
 
 let catOrder = CATEGORIES.map((c) => c.key);
@@ -130,6 +139,8 @@ async function loadSettingsForm() {
     const map = {};
     rows.forEach((r) => { map[r.key] = r.value; });
     SETTING_FIELDS.forEach(([key, id]) => { if ($(id)) $(id).value = map[key] || ''; });
+    $('s_cen').checked = String(map.coupon_enabled || '') === '1';
+    paintCouponState();
     if (map.category_order) {
       const keys = map.category_order.split(',').map((s) => s.trim()).filter(Boolean);
       const known = CATEGORIES.map((c) => c.key);
@@ -144,6 +155,31 @@ async function loadSettingsForm() {
   }
 }
 
+// حالة الكود بتظهر صريحة في اللوحة
+function paintCouponState() {
+  const on = $('s_cen').checked;
+  const code = $('s_ccode').value.trim();
+  const pct = parseInt($('s_cpct').value, 10);
+  const el = $('couponState');
+  if (!el) return;
+  if (!on) {
+    el.textContent = 'مقفول — خانة الكود مش بتظهر للعميل والكود مرفوض.';
+    el.className = 'small muted';
+    return;
+  }
+  if (!code || !(pct > 0)) {
+    el.textContent = 'مفتوح، بس محتاج تكتب الكود والنسبة عشان يشتغل.';
+    el.className = 'small err-text';
+    return;
+  }
+  el.textContent = `مفتوح — العميل هيشوف خانة «كود خصم» ويقدر يستخدم «${code}» بخصم ${pct}%.`;
+  el.className = 'small ok-text';
+}
+['s_cen', 's_ccode', 's_cpct'].forEach((id) => {
+  const el = $(id);
+  if (el) el.addEventListener('input', paintCouponState), el.addEventListener('change', paintCouponState);
+});
+
 $('setForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('setErr');
@@ -156,6 +192,14 @@ $('setForm').addEventListener('submit', async (e) => {
     err.textContent = 'اسم البراند فاضي.';
     err.classList.remove('hidden');
     return;
+  }
+  if ($('s_cen').checked) {
+    const pct = parseInt(val('s_cpct'), 10);
+    if (!val('s_ccode') || !(pct > 0)) {
+      err.textContent = 'كود الخصم مفتوح: اكتب الكود والنسبة (١–٩٠)، أو اقفله.';
+      err.classList.remove('hidden');
+      return;
+    }
   }
   const btn = $('setSave');
   btn.disabled = true;
@@ -172,6 +216,16 @@ $('setForm').addEventListener('submit', async (e) => {
       { key: 'social2_url', value: val('s_s2u') },
       { key: 'social2_label', value: val('s_s2l') },
       { key: 'shipping_note', value: val('s_ship') },
+      { key: 'delivery_time', value: val('s_dtime') },
+      { key: 'about_text', value: val('s_about') },
+      { key: 'faq_shipping', value: val('s_faqship') },
+      { key: 'faq_time', value: val('s_faqtime') },
+      { key: 'faq_returns', value: val('s_faqret') },
+      { key: 'faq_longevity', value: val('s_faqlong') },
+      { key: 'faq_size', value: val('s_faqsize') },
+      { key: 'coupon_code', value: val('s_ccode').toLowerCase() },
+      { key: 'coupon_percent', value: digits(val('s_cpct')) },
+      { key: 'coupon_enabled', value: $('s_cen').checked ? '1' : '0' },
       { key: 'category_order', value: catOrder.join(',') },
     ]);
     ok.textContent = 'اتحفظت. اعمل تحديث لصفحة المتجر عشان تشوفها.';
@@ -514,6 +568,7 @@ function renderOrders() {
             <div class="kv"><b>العنوان</b><span>${esc(o.address)}</span></div>
             ${o.note ? `<div class="kv"><b>ملاحظة</b><span>${esc(o.note)}</span></div>` : ''}
             <div class="kv"><b>الدفع</b><span>${esc(PAYMENT[o.payment_method] || o.payment_method)}</span></div>
+            ${Number(o.discount) > 0 ? `<div class="kv"><b>خصم</b><span>${money(o.discount)} ج.م${o.coupon ? ` — كود ${esc(o.coupon)}` : ''}</span></div>` : ''}
           </div>
           <div>
             <ul class="items-list">${items}</ul>

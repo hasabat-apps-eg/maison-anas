@@ -54,6 +54,7 @@
           <textarea id="note" name="note" placeholder="مثلاً: كلمني قبل ما توصل" maxlength="500"></textarea>
         </div>
         <p class="co-note" id="shipNote">التوصيل لكل محافظات مصر</p>
+        <p class="co-note hidden" id="deliveryTimeNote"></p>
       </section>
 
       <!-- الدفع -->
@@ -76,6 +77,14 @@
             </span>
             <span class="pay-check" aria-hidden="true">✓</span>
           </label>
+        </div>
+        <div class="field coupon-field">
+          <label for="coupon">كود خصم <span class="hint">— اختياري</span></label>
+          <div class="row-inline">
+            <input id="coupon" dir="ltr" maxlength="24" placeholder="كود الخصم" autocomplete="off">
+            <button class="btn ghost" id="applyCoupon" type="button">تطبيق</button>
+          </div>
+          <p class="small muted hidden" id="couponMsg"></p>
         </div>
         <div id="formErr" class="notice err hidden"></div>
       </section>
