@@ -9,6 +9,8 @@ paintChrome('shop');
 loadSettings().then(() => {
   paintChrome('shop');
   paintTransferInfo();
+  const sn = document.getElementById('shipNote');
+  if (sn) sn.textContent = BRAND.shippingNote;
 });
 
 const summary = document.getElementById('summary');
@@ -84,8 +86,9 @@ function total() {
 function renderSummary() {
   const soldOut = items.some((i) => i.soldOut);
   const noPrice = items.some((i) => i.price == null);
+  const bar = document.getElementById('barTotal');
+  if (bar) bar.textContent = `${money(total())} ج.م`;
   summary.innerHTML = `
-    <h3>ملخص الطلب</h3>
     ${items
       .map(
         (i) => `

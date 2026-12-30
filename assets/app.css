@@ -410,3 +410,45 @@ select.status-sel { padding: 8px 10px; font-size: 13px; min-height: 40px; }
 @keyframes sk { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 .card-skel { height: 240px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- صفحة إتمام الطلب (عمود واحد مرتّب) ---------- */
+.co-main { padding: 22px 18px 40px; max-width: 640px; }
+.co-title { font-size: 26px; margin: 0 0 18px; }
+.co-form { display: block; }
+.co-block { border-top: 1px solid var(--line); padding: 18px 0 6px; }
+.co-block:first-of-type { border-top: 0; padding-top: 0; }
+.co-h {
+  font-family: var(--font); font-size: 11px; font-weight: 500;
+  letter-spacing: 2.2px; text-transform: uppercase; color: var(--grey);
+  margin: 0 0 14px;
+}
+.co-summary { border: 1px solid var(--line-2); background: var(--wash); padding: 6px 14px 12px; }
+.co-summary .line-item { padding: 12px 0; }
+.co-summary .line-item .li-thumb { width: 56px; height: 70px; }
+.co-summary .total-row { border-top: 1px solid var(--line); }
+.co-note { font-size: 12.5px; color: var(--grey); margin: 4px 0 10px; }
+.co-bar {
+  position: sticky; bottom: 0; z-index: 20;
+  display: flex; align-items: center; gap: 14px;
+  background: var(--paper); border-top: 1px solid var(--line);
+  padding: 12px 0 14px; margin-top: 8px;
+}
+.co-bar-total { display: flex; flex-direction: column; line-height: 1.35; }
+.co-bar-total span { font-size: 11.5px; color: var(--grey); letter-spacing: .6px; }
+.co-bar-total b { font-size: 19px; font-weight: 500; direction: ltr; unicode-bidi: isolate; }
+.co-submit { flex: 1; min-height: 52px; font-size: 15px; }
+.co-fine { font-size: 12px; color: var(--grey); text-align: center; margin: 10px 0 0; }
+.pay-options { display: grid; gap: 10px; border-top: 0; }
+.pay-opt {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
+  padding: 14px; min-height: 68px; align-items: center; position: relative;
+  transition: border-color .25s var(--ease), background .25s var(--ease);
+}
+.pay-opt.on { border-color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+.pay-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pay-txt { display: block; flex: 1; }
+.pay-check {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; font-size: 12px; color: transparent; flex: 0 0 auto;
+}
+.pay-opt.on .pay-check { background: var(--ink); border-color: var(--ink); color: #fff; }
