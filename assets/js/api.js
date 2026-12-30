@@ -199,7 +199,7 @@ export async function uploadImage(file, productId) {
   const s = getSession();
   if (!s) throw new Error('مش مسجل دخول');
   const blob = await shrink(file);
-  const ext = blob.type === 'image/png' ? 'png' : 'jpg';
+  const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
   const path = `${productId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
     method: 'POST',
@@ -227,8 +227,9 @@ export async function deleteImage(path) {
   });
 }
 
-// تصغير الصور في المتصفح قبل الرفع: صور أخف = الموقع أسرع
-function shrink(file, maxSide = 1280, quality = 0.82) {
+// تصغير الصور في المتصفح قبل الرفع: أطول ضلع ١٢٠٠ بكسل، وأقل من ٢٥٠ كيلوبايت.
+// كده صاحب المتجر يرفع من الموبايل على طول من غير ملفات ضخمة والموقع يفضل سريع.
+function shrink(file, maxSide = 1200, maxBytes = 250 * 1024) {
   return new Promise((resolve) => {
     if (!/^image\//.test(file.type) || file.type === 'image/gif') return resolve(file);
     const img = new Image();
@@ -236,8 +237,8 @@ function shrink(file, maxSide = 1280, quality = 0.82) {
     img.onload = () => {
       URL.revokeObjectURL(url);
       const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-      const w = Math.round(img.width * scale);
-      const h = Math.round(img.height * scale);
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
       const canvas = document.createElement('canvas');
       canvas.width = w;
       canvas.height = h;
@@ -245,11 +246,20 @@ function shrink(file, maxSide = 1280, quality = 0.82) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
-      canvas.toBlob(
-        (blob) => resolve(blob || file),
-        'image/jpeg',
-        quality
-      );
+      let type = 'image/jpeg';
+      try {
+        if (canvas.toDataURL('image/webp').startsWith('data:image/webp')) type = 'image/webp';
+      } catch { /* متصفح قديم */ }
+      let q = 0.82;
+      const step = () => {
+        canvas.toBlob((blob) => {
+          if (!blob) return resolve(file);
+          if (blob.size <= maxBytes || q <= 0.45) return resolve(blob);
+          q = Math.round((q - 0.1) * 100) / 100;
+          step();
+        }, type, q);
+      };
+      step();
     };
     img.onerror = () => resolve(file);
     img.src = url;

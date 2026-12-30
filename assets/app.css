@@ -141,7 +141,7 @@ section { padding: 46px 0; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
 @media (min-width: 700px) { .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 26px; } }
 .card { display: flex; flex-direction: column; color: var(--ink); }
-.card .thumb { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--wash); }
+.card .thumb { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--wash); }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .card:hover .thumb img { transform: scale(1.03); }
 .card .body { padding: 12px 2px 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
@@ -167,10 +167,10 @@ section { padding: 46px 0; }
 .product-layout > * { min-width: 0; }
 @media (min-width: 800px) { .product-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
 .gallery { width: 100%; background: var(--paper); border: 1px solid var(--line-2); padding: 8px; }
-.gallery-main { background: var(--wash); aspect-ratio: 1 / 1; overflow: hidden; }
+.gallery-main { background: var(--wash); aspect-ratio: 4 / 5; overflow: hidden; }
 .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
 .thumbs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; }
-.thumbs button { border: 1px solid transparent; padding: 0; background: none; width: 52px; height: 52px; flex: 0 0 auto; overflow: hidden; cursor: pointer; }
+.thumbs button { border: 1px solid transparent; padding: 0; background: none; width: 52px; height: 65px; flex: 0 0 auto; overflow: hidden; cursor: pointer; }
 .thumbs button.on { border-color: var(--ink); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .product-info .cat { font-size: 11px; color: var(--grey-2); letter-spacing: 1.8px; }
