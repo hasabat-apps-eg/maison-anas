@@ -44,10 +44,6 @@ function paintContacts() {
     cards.push(`<a class="contact-card" href="${esc(BRAND.facebook)}" target="_blank" rel="noopener">
       <b>فيسبوك</b><span>صفحة البراند</span></a>`);
   }
-  if (BRAND.social2) {
-    cards.push(`<a class="contact-card" href="${esc(BRAND.social2)}" target="_blank" rel="noopener">
-      <b>${esc(BRAND.social2Label || 'لينك تاني')}</b><span>صفحة البراند</span></a>`);
-  }
   box.innerHTML = cards.join('') || '<p class="muted small">أرقام التواصل بتتظبط من لوحة التحكم.</p>';
 }
 
