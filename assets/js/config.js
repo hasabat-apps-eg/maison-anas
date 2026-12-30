@@ -26,6 +26,7 @@ export const BRAND = {
   vodafone: '',
   shippingNote: 'التوصيل لكل محافظات مصر',
   facebook: '',
+  brandImage: './assets/img/brand-bottle.png',
   deliveryTime: '',
   aboutText: '',
   couponCode: '',
@@ -60,6 +61,7 @@ export function applySettings(map) {
   if (digits(map.vodafone_cash)) BRAND.vodafone = digits(map.vodafone_cash);
   if (set(map.shipping_note)) BRAND.shippingNote = set(map.shipping_note);
   if (set(map.facebook_url)) BRAND.facebook = set(map.facebook_url);
+  if (set(map.brand_image)) BRAND.brandImage = set(map.brand_image);
   if (set(map.delivery_time)) BRAND.deliveryTime = set(map.delivery_time);
   if (set(map.about_text)) BRAND.aboutText = set(map.about_text);
   if (set(map.coupon_code)) BRAND.couponCode = set(map.coupon_code);

@@ -483,3 +483,13 @@ select.status-sel { padding: 8px 10px; font-size: 13px; min-height: 40px; }
 .coupon-box .switch { margin-bottom: 6px; }
 .err-text { color: #000; font-weight: 500; }
 .ok-text { color: #000; font-weight: 500; }
+
+/* صورة البراند (القارورة) — صورة شفافة بظل ناعم على بياض الصفحة */
+.hero-bottle { margin: 20px auto 10px; line-height: 0; }
+.hero-bottle img { width: min(170px, 38vw); height: auto; filter: drop-shadow(0 20px 26px rgba(22,20,18,.16)); }
+.about-bottle { margin: 6px auto 26px; line-height: 0; text-align: center; }
+.about-bottle img { width: min(230px, 56vw); height: auto; filter: drop-shadow(0 18px 24px rgba(22,20,18,.15)); }
+@media (min-width: 800px) {
+  .hero-bottle img { width: 230px; }
+  .about-bottle img { width: 260px; }
+}

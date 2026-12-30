@@ -88,6 +88,7 @@ const SETTING_FIELDS = [
   ['shipping_note', 's_ship'],
   ['delivery_time', 's_dtime'],
   ['about_text', 's_about'],
+  ['brand_image', 's_bimg'],
   ['faq_shipping', 's_faqship'],
   ['faq_time', 's_faqtime'],
   ['faq_returns', 's_faqret'],
@@ -178,6 +179,21 @@ function paintCouponState() {
   if (el) el.addEventListener('input', paintCouponState), el.addEventListener('change', paintCouponState);
 });
 
+// رفع صورة البراند (قارورة) — بتتحفظ في نفس الـbucket ومسارها بيتكتب في الخانة
+$('f_bimg').addEventListener('change', async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  const note = $('bimgNote');
+  if (!file) return;
+  note.textContent = 'بنرفع الصورة…';
+  try {
+    const path = await uploadImage(file, 'brand');
+    $('s_bimg').value = path;
+    note.textContent = 'اترفعت. دوس «حفظ الإعدادات» عشان تظهر في الموقع.';
+  } catch (err) {
+    note.textContent = 'الرفع فشل: ' + (err.message || 'جرّب تاني');
+  }
+});
+
 $('setForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('setErr');
@@ -214,6 +230,7 @@ $('setForm').addEventListener('submit', async (e) => {
       { key: 'shipping_note', value: val('s_ship') },
       { key: 'delivery_time', value: val('s_dtime') },
       { key: 'about_text', value: val('s_about') },
+      { key: 'brand_image', value: val('s_bimg') },
       { key: 'faq_shipping', value: val('s_faqship') },
       { key: 'faq_time', value: val('s_faqtime') },
       { key: 'faq_returns', value: val('s_faqret') },

@@ -23,6 +23,14 @@ function paintTexts() {
   const at = document.getElementById('aboutText');
   if (at && BRAND.aboutText) at.textContent = BRAND.aboutText;
   paintFaq();
+  const bi = BRAND.brandImage || '';
+  ['heroBottle','aboutBottle'].forEach((id) => {
+    const img = document.getElementById(id);
+    if (!img) return;
+    const wrap = document.getElementById(id + 'Wrap');
+    if (!bi) { if (wrap) wrap.remove(); return; }
+    img.src = bi;
+  });
   const sb = document.getElementById('shipBadge');
   if (sb) sb.textContent = BRAND.shippingNote;
   if (BRAND.name) document.title = `${BRAND.name} — ${BRAND.line}`;
