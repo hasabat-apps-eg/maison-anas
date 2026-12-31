@@ -26,7 +26,7 @@ export const BRAND = {
   vodafone: '',
   shippingNote: 'التوصيل لكل محافظات مصر',
   facebook: '',
-  brandImage: './assets/img/brand-bottle.png',
+  brandImage: '',
   deliveryTime: '',
   aboutText: '',
   couponCode: '',
